@@ -1,21 +1,41 @@
 {
-  "name": "apply-ecs-vercel",
-  "version": "1.0.0",
+  "name": "ecs-mock-test-pro-light",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "dev": "npx vercel dev",
-    "test": "node test/smoke.mjs",
-    "test:flow": "node --import ./test/offline/register.mjs ./test/offline/flow.mjs"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server:install": "npm install --prefix server",
+    "dev:all": "concurrently -n BACKEND,FRONTEND -c green,blue \"npm run dev --prefix server\" \"vite\""
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.45.0",
-    "@vercel/functions": "^3.0.0",
-    "bcryptjs": "^2.4.3",
-    "nodemailer": "^6.9.14"
+    "clsx": "^2.1.1",
+    "dompurify": "^3.4.14",
+    "lucide-react": "^1.20.0",
+    "prop-types": "^15.8.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^5.6.0",
+    "react-router-dom": "^6.22.0",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.5.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.8.0",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^3.4.19",
+    "vite": "^5.0.8"
   }
 }
