@@ -23,8 +23,8 @@ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}input.f{wid
  <h3 style="margin:18px 0 0;color:#0a2f5c">Candidate details</h3>
  <label>First name</label><input class="f" id="fn" autocomplete="given-name"><label>Last name</label><input class="f" id="ln" autocomplete="family-name">
  <label>Email</label><input class="f" id="em" type="email" autocomplete="email"><label>Phone</label><input class="f" id="ph" type="tel" autocomplete="tel">
- <div class="err" id="err"></div><button class="pay" id="pay">🔒 Pay Securely &amp; Book</button>
- <p style="font-size:12px;color:#6b7280">You will be redirected to Stripe to pay by card.</p></div></div>
+ <div class="err" id="err"></div><input id="coupon" placeholder="Coupon code (optional)" maxlength="30" style="width:100%;box-sizing:border-box;padding:10px;margin:8px 0"><button class="pay" id="pay">🔒 Pay Securely &amp; Book</button>
+ <p style="font-size:12px;color:#6b7280">You’ll be redirected to Stripe to pay by card.</p></div></div>
 <script src="courses-data.js"></script><script src="cart.js"></script><script src="header.js"></script>
 <script>
 const $=id=>document.getElementById(id), M=Object.fromEntries(ECS_COURSES.map(c=>[c.id,c])), gbp=n=>'£'+n.toFixed(2);
@@ -45,7 +45,7 @@ $('pay').onclick=async()=>{
   if(!/^\S+@\S+\.\S+$/.test(d.email)) return $('err').textContent='Please enter a valid email.';
   if(d.phone.replace(/\D/g,'').length<7) return $('err').textContent='Please enter a valid phone number.';
   $('err').textContent='';$('pay').disabled=true;$('pay').textContent='Redirecting to payment…';
-  try{const r=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer:d,items:getCart()})});
+  try{const r=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer:d,items:getCart(),coupon:(document.getElementById('coupon')||{}).value||''})});
     const j=await r.json();if(!r.ok||!j.url)throw new Error(j.error||'Payment error');location.href=j.url;
   }catch(e){$('err').textContent=e.message;$('pay').disabled=false;$('pay').textContent='🔒 Pay Securely & Book';}
 };
