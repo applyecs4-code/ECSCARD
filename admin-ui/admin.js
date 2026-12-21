@@ -50,7 +50,7 @@ function showLogin(err) {
     catch (x) { showLogin(x.message); }
   };
 }
-const NAV = [['home', 'Home'], ['live', 'Live'], ['bookings', 'Bookings'], ['customers', 'Customers'], ['enquiries', 'Enquiries'], ['blogs', 'Blogs'], ['cart', 'Cart'], ['leads', 'Leads'], ['upcoming', 'Upcoming tests'], ['reports', 'Reports'], ['header', 'Header'], ['pages', 'Pages'], ['design', 'Design'], ['stats', 'Stats'], ['settings', 'Settings'], ['account', 'Account'], ['log', 'Log']];
+const NAV = [['home', 'Home'], ['live', 'Live'], ['bookings', 'Bookings'], ['customers', 'Customers'], ['enquiries', 'Enquiries'], ['blogs', 'Blogs'], ['buttons', 'Blog buttons'], ['tools', 'Shop & SEO'], ['media', 'Media & alerts'], ['announce', 'Announcement'], ['cart', 'Cart'], ['leads', 'Leads'], ['upcoming', 'Upcoming tests'], ['reports', 'Reports'], ['header', 'Header'], ['pages', 'Pages'], ['design', 'Design'], ['stats', 'Stats'], ['settings', 'Settings'], ['account', 'Account'], ['log', 'Log']];
 let navData = { bookings: 0, enquiries: 0, online: 0 };
 function drawNav() {
   const cur = (location.hash || '#/home').split('/')[1].split('?')[0], b = (n) => (n ? `<span class="badge">${n}</span>` : '');
@@ -95,7 +95,7 @@ function startAlerts() {
 async function route() {
   const [, name, arg] = (location.hash || '#/home').split('/');
   if (name.split('?')[0] !== 'blogs') blogEdit = null;
-  const views = { live: viewLive, home: viewHome, upcoming: viewUpcoming, header: viewHeader, bookings: viewBookings, booking: viewBooking, enquiries: viewEnquiries, blogs: viewBlogs, cart: viewCart, stats: viewStats, pages: viewPages, design: viewDesign, settings: viewSettings, account: viewAccount, log: viewLog, customers: viewCustomers, customer: viewCustomer, leads: viewLeads, reports: viewReports, search: viewSearch };
+  const views = { live: viewLive, home: viewHome, upcoming: viewUpcoming, header: viewHeader, bookings: viewBookings, booking: viewBooking, enquiries: viewEnquiries, blogs: viewBlogs, buttons: viewButtons, tools: viewTools, media: viewMedia, announce: viewAnnounce, cart: viewCart, stats: viewStats, pages: viewPages, design: viewDesign, settings: viewSettings, account: viewAccount, log: viewLog, customers: viewCustomers, customer: viewCustomer, leads: viewLeads, reports: viewReports, search: viewSearch };
   try { await api('/me'); } catch (e) { if (e.message !== 'login') $app.innerHTML = '<p class="err">Admin API error: ' + esc(e.message) + ' - check the terminal (vercel dev) or Vercel > Logs for the error.</p>'; return; }
   if (window.__live) { clearInterval(window.__live); window.__live = null; }
   drawNav(); nav(); startAlerts(); $app.innerHTML = 'Loading…';
@@ -261,7 +261,7 @@ async function viewLive() {
     const doing = (r) => { const f = r.form || {}, bits = [f.card, f.test, f.centre, f.date].filter(Boolean).map(esc); return `<b>${esc(r.activity || 'Browsing')}</b>${bits.length ? '<br><small>' + bits.join(' &middot; ') + '</small>' : ''}`; };
     const list = liveOnly ? online : d.rows;
     $app.innerHTML = `<div class="stats"><div class="stat"><b style="color:#2ecc71">${online.length}</b>Online now</div><div class="stat"><b>${d.rows.length}</b>Last 10 min</div><div class="stat"><b>${d.rows.filter((r) => /form|checkout/i.test(r.activity || '')).length}</b>In form / checkout</div><div class="stat"><b>${d.rows.filter((r) => (r.cart || []).length).length}</b>Items in cart</div><div class="stat"><b>${d.rows.filter((r) => r.email).length}</b>Left details</div></div><br>
-    <div class="card wrap"><h3>Live visitors <small style="font-weight:normal">(updates every 5 seconds)</small> <label style="float:right;font-weight:normal;font-size:14px"><input type="checkbox" id="lo2"${liveOnly ? ' checked' : ''}> Show online only</label></h3><table><tr><th></th><th>Visitor</th><th>Current activity</th><th>Page</th><th>Time</th><th>Pages</th><th>Cart</th><th>Device / place / IP</th><th>From</th></tr>
+    <div class="card wrap"><h3>Live visitors <small style="font-weight:normal">(updates every 5 seconds)</small> <a class="btn" href="/admin-api/export/live.csv">Download visitors CSV</a> <label style="float:right;font-weight:normal;font-size:14px"><input type="checkbox" id="lo2"${liveOnly ? ' checked' : ''}> Show online only</label></h3><table><tr><th></th><th>Visitor</th><th>Current activity</th><th>Page</th><th>Time</th><th>Pages</th><th>Cart</th><th>Device / place / IP</th><th>From</th></tr>
     ${list.map((r) => { const on = age(r) < 75; return `<tr style="${on ? '' : 'opacity:.55'}"><td><span style="color:${on ? '#2ecc71' : '#bbb'}">&#9679;</span></td><td>${who(r)}${r.phone || r.email ? '<br>' + quick(r.phone, r.email) : ''}</td><td>${doing(r)}</td><td>${esc(r.title || r.page)}<br><small>${esc(r.page)}</small></td><td>${dur(r)}<br><small>${on ? 'active' : Math.round(age(r) / 60) + ' min ago'}</small></td>
     <td><details><summary>${r.views}</summary><small>${(r.pages || []).slice().reverse().map((x) => esc(x.p)).join('<br>')}</small></details></td><td>${cart(r)}</td><td>${esc(r.device)}<br><small>${esc([r.city, r.country].filter(Boolean).join(', '))}<br>${esc(r.ip)}</small>${r.ip ? (r.blocked ? '<br><span class="tag">blocked</span>' : `<br><button class="red" data-block="${esc(r.ip)}" style="padding:2px 8px;font-size:12px">Block IP</button>`) : ''}</td><td><small>${esc(r.ref) || 'direct'}</small></td></tr>`; }).join('') || '<tr><td colspan="9">No visitors right now.</td></tr>'}</table></div>`;
     document.getElementById('lo2').onchange = (e) => { liveOnly = e.target.checked; draw(); };
@@ -339,17 +339,121 @@ async function viewStats() {
 async function viewPages() {
   const pages = await api('/pages'), live = pages.filter((p) => p.state !== 'deleted'), trash = pages.filter((p) => p.state === 'deleted');
   const btn = (a, slug, label, red) => `<button class="${red ? 'red' : ''}" data-a="${a}" data-s="${esc(slug)}">${label}</button> `;
-  $app.innerHTML = `<div id="msg">${msgBox(flash)}</div><div class="card"><h3>Pages (${live.length})</h3>
-  <p><small>Hide = visitors see 404 and menu links disappear. Delete = same as hide, listed in Trash and can be restored (the file itself stays in your code). Home page is protected. Changes go live within ~1 minute.</small></p>
-  <input id="f" class="full" placeholder="Search pages...">
-  <div class="wrap"><table id="t"><tr><th>Page</th><th>Status</th><th>Actions</th></tr>${live.map((p) => `<tr data-s="${esc((p.slug + ' ' + p.title).toLowerCase())}"><td><a href="/${esc(p.slug)}.html" target="_blank" rel="noopener">${esc(p.slug)}.html</a><br><small>${esc(p.title)}</small></td><td><span class="tag">${p.state === 'hidden' ? 'Hidden' : 'Visible'}</span></td><td>${p.locked ? '<small>protected</small>' : btn(p.state === 'hidden' ? 'show' : 'hide', p.slug, p.state === 'hidden' ? 'Show' : 'Hide') + btn('delete', p.slug, 'Delete', 1)}</td></tr>`).join('')}</table></div></div>
-  ${trash.length ? `<div class="card"><h3>Trash</h3><table>${trash.map((p) => `<tr><td>${esc(p.slug)}.html</td><td>${btn('restore', p.slug, 'Restore')}</td></tr>`).join('')}</table></div>` : ''}`;
+  const url = (s) => '/' + (s === 'blog' ? 'blog' : s);
+  $app.innerHTML = `<div id="msg">${msgBox(flash)}</div><div class="card"><h3>Pages &amp; blogs (${live.length})</h3>
+  <p><small>Hide (band) = visitors see 404. Show (open) = live again. Delete = goes to Trash and can be restored. Home page is protected. Changes go live within about 1 minute. Blogs written in Admin are managed in the Blogs tab.</small></p>
+  <p><input id="f" placeholder="Search..."> <select id="ty"><option value="">All types</option><option value="page">Pages</option><option value="blog">Blogs</option></select> <select id="st"><option value="">All status</option><option value="visible">Visible</option><option value="hidden">Hidden</option></select></p>
+  <p>Selected: <b id="n">0</b> <button data-bulk="show">Show</button> <button data-bulk="hide">Hide</button> <button class="red" data-bulk="delete">Delete</button></p>
+  <div class="wrap"><table id="t"><tr><th><input type="checkbox" id="all" aria-label="Select all shown"></th><th>Page</th><th>Type</th><th>Status</th><th>Actions</th></tr>${live.map((p) => `<tr data-s="${esc((p.slug + ' ' + p.title).toLowerCase())}" data-ty="${p.type || 'page'}" data-st="${p.state}"><td>${p.locked ? '' : `<input type="checkbox" class="pick" value="${esc(p.slug)}">`}</td><td><a href="${esc(url(p.slug))}" target="_blank" rel="noopener">${esc(p.slug)}</a><br><small>${esc(p.title)}</small></td><td>${p.type === 'blog' ? 'Blog' : 'Page'}</td><td><span class="tag">${p.state === 'hidden' ? 'Hidden' : 'Visible'}</span></td><td>${p.locked ? '<small>protected</small>' : btn(p.state === 'hidden' ? 'show' : 'hide', p.slug, p.state === 'hidden' ? 'Show' : 'Hide') + btn('delete', p.slug, 'Delete', 1)}</td></tr>`).join('')}</table></div></div>
+  ${trash.length ? `<div class="card"><h3>Trash</h3><table>${trash.map((p) => `<tr><td>${esc(p.slug)}</td><td>${btn('restore', p.slug, 'Restore')}</td></tr>`).join('')}</table></div>` : ''}`;
   flash = '';
-  document.getElementById('f').onkeyup = (e) => { const q = e.target.value.toLowerCase(); document.querySelectorAll('#t tr[data-s]').forEach((r) => (r.style.display = r.dataset.s.includes(q) ? '' : 'none')); };
-  $app.querySelectorAll('button[data-a]').forEach((b) => (b.onclick = async () => {
-    if (b.dataset.a === 'delete' && !confirm('Delete ' + b.dataset.s + '.html? (goes to Trash)')) return;
-    try { await api('/pages', { method: 'POST', body: { action: b.dataset.a, slug: b.dataset.s } }); flash = 'Updated.'; route(); } catch (e) { fail(e); }
+  const el = (id) => document.getElementById(id);
+  const picked = () => [...$app.querySelectorAll('.pick:checked')].map((c) => c.value);
+  const count = () => (el('n').textContent = picked().length);
+  const filter = () => {
+    const q = el('f').value.toLowerCase(), ty = el('ty').value, st = el('st').value;
+    $app.querySelectorAll('#t tr[data-s]').forEach((r) => {
+      const ok = r.dataset.s.includes(q) && (!ty || r.dataset.ty === ty) && (!st || r.dataset.st === st);
+      r.style.display = ok ? '' : 'none';
+      const c = r.querySelector('.pick'); if (c && !ok) c.checked = false; // never act on rows you cannot see
+    });
+    el('all').checked = false; count();
+  };
+  el('f').oninput = el('ty').onchange = el('st').onchange = filter;
+  el('all').onchange = () => { $app.querySelectorAll('#t tr[data-s]').forEach((r) => { const c = r.querySelector('.pick'); if (c && r.style.display !== 'none') c.checked = el('all').checked; }); count(); };
+  $app.querySelectorAll('.pick').forEach((c) => (c.onchange = count));
+  const send = async (body) => { try { await api('/pages', { method: 'POST', body }); flash = 'Updated.'; route(); } catch (e) { fail(e); } };
+  $app.querySelectorAll('button[data-a]').forEach((b) => (b.onclick = () => {
+    if (b.dataset.a === 'delete' && !confirm('Delete ' + b.dataset.s + '? (goes to Trash)')) return;
+    send({ action: b.dataset.a, slug: b.dataset.s });
   }));
+  $app.querySelectorAll('button[data-bulk]').forEach((b) => (b.onclick = () => {
+    const slugs = picked(), a = b.dataset.bulk;
+    if (!slugs.length) return fail(new Error('Select at least one page first.'));
+    if (a !== 'show' && !confirm(a + ' ' + slugs.length + ' page(s)?')) return;
+    send({ action: a, slugs });
+  }));
+}
+
+// ---------- blog buttons ----------
+async function viewButtons() {
+  const c = await api('/blog-buttons?t=' + Date.now());
+  $app.innerHTML = `${msgBox(flash)}<form class="card" id="bf"><h3>Booking buttons: blogs and service pages</h3>
+  <p><small>First switch = all blogs. Second switch = all service pages. Links must start with /. Changes appear within about 1 minute.</small></p>
+  ${c.buttons.map((b, i) => `<div class="mi"><small>Blogs</small><label class="sw"><input type="checkbox" id="on${i}"${b.on ? ' checked' : ''}><span></span></label><small>Services</small><label class="sw"><input type="checkbox" id="s${i}"${b.svc ? ' checked' : ''}><span></span></label><input id="l${i}" value="${esc(b.label)}" maxlength="60" aria-label="Button text"><input id="u${i}" class="full" value="${esc(b.url)}" aria-label="Button link"></div>`).join('')}
+  <p>Position <select id="pos">${['top', 'bottom', 'both'].map((p) => `<option${p === c.position ? ' selected' : ''}>${p}</option>`).join('')}</select></p>
+  <p>Message above the buttons (optional)<br><input id="note" class="full" maxlength="120" value="${esc(c.note)}"></p><button>Save</button></form>`;
+  flash = '';
+  const v = (id) => document.getElementById(id);
+  v('bf').onsubmit = async (e) => {
+    e.preventDefault();
+    const body = { position: v('pos').value, note: v('note').value, buttons: c.buttons.map((_, i) => ({ on: v('on' + i).checked, svc: v('s' + i).checked, label: v('l' + i).value, url: v('u' + i).value })) };
+    try { await api('/blog-buttons', { method: 'POST', body }); flash = 'Saved.'; route(); } catch (x) { fail(x); }
+  };
+}
+
+// ---------- announcement ----------
+async function viewAnnounce() {
+  const a = await api('/announce?t=' + Date.now());
+  $app.innerHTML = `${msgBox(flash)}<form class="card" id="af"><h3>Announcement on all pages</h3>
+  <p><label><input type="checkbox" id="aon"${a.on ? ' checked' : ''}> Show announcement</label></p>
+  <p>Message<br><input id="at" class="full" maxlength="200" value="${esc(a.text)}"></p>
+  <p>Button text (optional)<br><input id="al" class="full" maxlength="40" value="${esc(a.label)}"></p>
+  <p>Button link, must start with /<br><input id="au" class="full" value="${esc(a.url)}"></p><button>Save</button></form>`;
+  flash = '';
+  const v = (id) => document.getElementById(id);
+  v('af').onsubmit = async (e) => {
+    e.preventDefault();
+    try { await api('/announce', { method: 'POST', body: { on: v('aon').checked, text: v('at').value, label: v('al').value, url: v('au').value } }); flash = 'Saved.'; route(); } catch (x) { fail(x); }
+  };
+}
+
+// ---------- shop & seo ----------
+async function viewTools() {
+  const d = await api('/tools');
+  const card = (id, title, html) => `<form class="card" id="${id}"><h3>${title}</h3>${html}<p><button>Save</button></p></form>`;
+  $app.innerHTML = msgBox(flash)
+    + card('courses', 'Prices and courses (price without VAT)', `<div class="wrap" style="max-height:420px;overflow:auto"><table>${d.courses.map((c) => `<tr data-id="${esc(c.id)}"><td><input class="full" value="${esc(c.name)}"></td><td>£<input type="number" step="0.01" min="1" value="${c.price}" style="width:90px"></td><td><label><input type="checkbox"${c.on ? ' checked' : ''}> On sale</label></td></tr>`).join('')}</table></div>`)
+    + card('coupons', 'Coupon codes', `<p><small>One per line: CODE,percent,last date (optional). Example: SAVE10,10,2027-01-31</small></p><textarea class="full" rows="4">${esc(d.coupons.map((c) => [c.code, c.percent, c.expires].filter(Boolean).join(',')).join('\n'))}</textarea>`)
+    + card('redirects', 'Redirects', `<p><small>One per line: /old-page,/new-page</small></p><textarea class="full" rows="4">${esc(d.redirects.map((r) => r.from + ',' + r.to).join('\n'))}</textarea>`)
+    + card('seo', 'Page SEO', `<p><small>Type the page name (example: ecs-cards or blog/110v-tools-revision). Empty fields keep the original. Changes show after Publish.</small></p><input id="ss" class="full" placeholder="Page name"><p><input id="st" class="full" maxlength="70" placeholder="Title"></p><p><input id="sd" class="full" maxlength="170" placeholder="Meta description"></p><p><input id="sh" class="full" maxlength="120" placeholder="Heading (H1)"></p><p><small>Saved for: ${esc(Object.keys(d.seo).join(', ') || 'none')}</small></p>${d.canPublish ? '<button type="button" id="pub">Publish SEO changes</button>' : '<small>Set VERCEL_DEPLOY_HOOK to publish from here.</small>'}`)
+    + card('reminder', 'Booking reminder email', `<label><input type="checkbox" id="ron"${d.reminder.on ? ' checked' : ''}> Send automatically</label> <input type="number" id="rd" min="1" max="14" value="${d.reminder.days}" style="width:70px"> days before the test`);
+  flash = '';
+  const v = (id) => document.getElementById(id);
+  const val = {
+    courses: () => Object.fromEntries([...v('courses').querySelectorAll('tr[data-id]')].map((r) => { const [n, p, o] = r.querySelectorAll('input'); return [r.dataset.id, { name: n.value, price: p.value, on: o.checked }]; })),
+    coupons: () => v('coupons').querySelector('textarea').value,
+    redirects: () => v('redirects').querySelector('textarea').value,
+    seo: () => ({ slug: v('ss').value, title: v('st').value, desc: v('sd').value, h1: v('sh').value }),
+    reminder: () => ({ on: v('ron').checked, days: v('rd').value }),
+  };
+  v('ss').onchange = () => { const e = d.seo[v('ss').value.trim()] || {}; v('st').value = e.title || ''; v('sd').value = e.desc || ''; v('sh').value = e.h1 || ''; };
+  Object.keys(val).forEach((k) => (v(k).onsubmit = async (ev) => { ev.preventDefault(); try { await api('/tools', { method: 'POST', body: { section: k, value: val[k]() } }); flash = 'Saved.'; route(); } catch (e) { fail(e); } }));
+  if (v('pub')) v('pub').onclick = async () => { try { await api('/publish', { method: 'POST' }); flash = 'Publish started. 2-3 minutes.'; route(); } catch (e) { fail(e); } };
+}
+
+// ---------- media, reviews, alerts ----------
+async function viewMedia() {
+  const d = await api('/media');
+  const row = (r) => `<div class="mi rv"><input value="${esc(r.name)}" placeholder="Name" maxlength="60"><input type="number" min="1" max="5" value="${r.rating}" style="width:60px"><input class="full" value="${esc(r.text)}" placeholder="Review" maxlength="500"><label><input type="checkbox"${r.on ? ' checked' : ''}> Show</label></div>`;
+  $app.innerHTML = `${msgBox(flash)}<div class="card"><h3>Error alerts (${d.alerts.length})</h3>${d.alerts.map((a) => `<p><b class="err">${esc(a.title)}</b> <small>${esc(fmt(a.at))}<br>${esc(a.detail)}</small></p>`).join('') || '<p>No errors recorded.</p>'}<button id="clr">Clear</button></div>
+  <div class="card"><h3>Upload image</h3><input type="file" id="img" accept="image/jpeg,image/png,image/webp"><p id="out"></p><small>In a blog, write: ![description](image link)</small></div>
+  <div class="card"><h3>Reviews (home page)</h3><p><small>Add only real reviews from your customers. To delete one, clear its text and save.</small></p><div id="rl">${d.reviews.map(row).join('')}</div><p><button id="add">+ Add review</button> <button id="sv">Save reviews</button></p></div>`;
+  flash = '';
+  const v = (id) => document.getElementById(id);
+  v('clr').onclick = async () => { try { await api('/media/clear', { method: 'POST', body: {} }); route(); } catch (e) { fail(e); } };
+  v('add').onclick = () => v('rl').insertAdjacentHTML('beforeend', row({ name: '', rating: 5, text: '', on: false }));
+  v('sv').onclick = async () => {
+    const list = [...v('rl').querySelectorAll('.rv')].map((r) => { const [n, s, t, o] = r.querySelectorAll('input'); return { name: n.value, rating: s.value, text: t.value, on: o.checked }; });
+    try { await api('/media/reviews', { method: 'POST', body: { list } }); flash = 'Saved.'; route(); } catch (e) { fail(e); }
+  };
+  v('img').onchange = () => {
+    const f = v('img').files[0]; if (!f) return;
+    if (f.size > 2e6) return fail(new Error('Image 2 MB se chhoti honi chahiye.'));
+    const rd = new FileReader();
+    rd.onload = async () => { try { const r = await api('/media/upload', { method: 'POST', body: { name: f.name, data: rd.result } }); v('out').innerHTML = `<input class="full" readonly value="${esc(r.url)}">`; } catch (e) { fail(e); } };
+    rd.readAsDataURL(f);
+  };
 }
 
 // ---------- design ----------

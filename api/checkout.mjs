@@ -20,7 +20,7 @@ async function handler(req) {
   const dob = [v('dob_day', 2), v('dob_month', 12), v('dob_year', 4)].join(' ').trim();
   if (first.length < 2 || last.length < 2 || !validEmail(email) || email.toLowerCase() !== v('confirm_email').toLowerCase() || phone.replace(/\D/g, '').length < 7 || !v('terms_accepted'))
     return html('Please check your details', 'Some required details are missing or invalid. Please go back and try again.', 400);
-  try { if (await rateLimited('hits', 'c:' + ip, 10, 3600)) return html('Too many requests', 'Please try again later.', 429); } catch (e) { console.error(e.message); }
+  try { if (await rateLimited('hits', 'k:' + ip, 10, 3600)) return html('Too many requests', 'Please try again later.', 429); } catch (e) { console.error(e.message); }
 
   const rows = [
     ['Name', `${first} ${last}`], ['Email', email], ['Phone', phone], ['Date of birth', dob],

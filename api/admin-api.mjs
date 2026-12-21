@@ -1,5 +1,7 @@
 // One Vercel Function that serves the whole admin API + the public form endpoints.
 // vercel.json rewrites /admin-api/* (and the old .php / blog / css URLs) to /api/admin-api?__p=<original path>.
+import { uploadImage, saveReviews } from '../lib/extras.mjs';
+import { liveCourses, toolsData, toolsSave } from '../lib/tools.mjs';
 import crypto from 'node:crypto';
 import {
   BUCKET, geoFrom, STATUSES, ENQ_STATUSES, PROTECTED_PAGES, INCOMING_RE,
@@ -44,6 +46,13 @@ export async function handler(req, context) {
     if (p === '/cart-event' && m === 'POST') return await cartEvent(req, url, ip);
     if ((p === '/blog-index' || p === '/blog-sitemap') && m === 'GET') return await blogPublicIndex(p === '/blog-sitemap');
     if ((x0 = p.match(/^\/blog-post\/([A-Za-z0-9_-]+)$/)) && m === 'GET') return await blogPublicPost(x0[1], req);
+    if (p === '/blog-buttons' && m === 'GET') return json(await getSetting('blog_buttons', BLOG_BUTTONS), 200, { 'cache-control': 'public, max-age=10' });
+    if (p === '/announce' && m === 'GET') return json(await getSetting('announce', { on: false, text: '', label: '', url: '' }), 200, { 'cache-control': 'public, max-age=10' });
+    if (p === '/price-patch.js' && m === 'GET') {
+      let l = []; try { l = await liveCourses(); } catch (e) { console.error(e.message); }
+      return new Response(`(function(){var e=${JSON.stringify(Object.fromEntries(l.map((c) => [c.id, [c.name, c.price, c.on]]))).replace(/</g, '\\u003c')};if(window.ECS_COURSES)window.ECS_COURSES=window.ECS_COURSES.filter(function(c){var x=e[c.id];if(!x)return true;c.name=x[0];c.price=x[1];return x[2];});})();`, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=10' } });
+    }
+    if (p === '/reviews' && m === 'GET') return json((await getSetting('reviews', [])).filter((r) => r.on), 200, { 'cache-control': 'public, max-age=30' });
     if (p === '/hidden' && m === 'GET') return await hiddenPublic();
     if (p === '/ping' && m === 'POST') return await ping(req, ip, context);
     if (p === '/login' && m === 'POST') return await login(req, ip);
@@ -91,6 +100,26 @@ export async function handler(req, context) {
     if (p === '/export/enquiries.csv' && m === 'GET') return csvResponse('enquiries.csv', must(await sb().from('enquiries').select('*').order('id', { ascending: false }).limit(5000)));
     if (p === '/export/cart.csv' && m === 'GET') return csvResponse('cart-activity.csv', must(await sb().from('cart_events').select('*').order('id', { ascending: false }).limit(5000)));
     if (p === '/backup.json' && m === 'GET') return await backup(ip);
+    if (p === '/blog-buttons' && m === 'POST') return await blogButtonsSave(req, ip);
+    if (p === '/announce' && m === 'POST') return await announceSave(req, ip);
+    if (p === '/export/live.csv' && m === 'GET') return csvResponse('visitors.csv', must(await sb().from('live_visitors').select('*').order('last_seen', { ascending: false }).limit(5000)));
+    if (p === '/tools' && m === 'GET') return json(await toolsData());
+    if (p === '/tools' && m === 'POST') {
+      const d = await body(req);
+      try { await toolsSave(d); } catch (e) { return json({ error: e.message }, 400); }
+      await logAction('tools_save', String(d.section), ip);
+      return json({ ok: true });
+    }
+    if (p === '/publish' && m === 'POST') {
+      const r = process.env.VERCEL_DEPLOY_HOOK && (await fetch(process.env.VERCEL_DEPLOY_HOOK, { method: 'POST' }));
+      return r && r.ok ? json({ ok: true }) : json({ error: 'Deploy hook set nahi hai ya fail hua.' }, 500);
+    }
+    if (p === '/media' && m === 'GET') return json({ alerts: await getSetting('alerts', []), reviews: await getSetting('reviews', []) });
+    if (p === '/media/reviews' && m === 'POST') { await saveReviews((await body(req)).list); await logAction('reviews_saved', '', ip); return json({ ok: true }); }
+    if (p === '/media/clear' && m === 'POST') { await setSetting('alerts', []); return json({ ok: true }); }
+    if (p === '/media/upload' && m === 'POST') {
+      try { const link = await uploadImage(await body(req)); await logAction('image_uploaded', link, ip); return json({ url: link }); } catch (e) { return json({ error: e.message }, 400); }
+    }
     if (p === '/menu' && m === 'GET') return json(await getSetting('menu_hide', { href: [], text: [], words: [] }));
     if (p === '/menu' && m === 'POST') return await menuSave(req, ip);
     if (p === '/autoreply' && m === 'POST') return await autoreplySave(req, ip);
@@ -107,7 +136,7 @@ export async function handler(req, context) {
     return json({ error: 'Not found' }, 404);
   } catch (e) {
     console.error(`api ${m} ${p}:`, e);
-    return json({ error: 'Server error: ' + e.message }, 500);
+    return json({ error: hasSession(req) ? 'Server error: ' + e.message : 'Server error. Please try again later.' }, 500);
   }
 }
 
@@ -347,6 +376,30 @@ async function menuSave(req, ip) {
   await setSetting('menu_hide', v);
   await logAction('menu_hide', `${v.href.length} links, ${v.text.length} texts, ${v.words.length} words`, ip);
   return json({ ok: true, message: 'Saved. Site par 10-20 second me update ho jayega.' });
+}
+async function blogButtonsSave(req, ip) {
+  const d = await body(req);
+  const buttons = BLOG_BUTTONS.buttons.map((def, i) => {
+    const b = (d.buttons || [])[i] || {}, url = String(b.url || '').trim();
+    return { on: !!b.on, svc: !!b.svc, label: String(b.label || '').trim().slice(0, 60) || def.label, url: /^\/(?!\/)[A-Za-z0-9._\/#?=&%-]*$/.test(url) ? url : def.url };
+  });
+  const position = ['top', 'bottom', 'both'].includes(d.position) ? d.position : 'both';
+  await setSetting('blog_buttons', { buttons, position, note: String(d.note || '').trim().slice(0, 120) });
+  await logAction('blog_buttons', buttons.filter((b) => b.on || b.svc).map((b) => b.label).join(', ') || 'all off', ip);
+  return json({ ok: true });
+}
+const BLOG_BUTTONS = { position: 'both', note: '', buttons: [
+  { on: true, label: 'Book ECS Test', url: '/book' },
+  { on: true, label: 'Apply for ECS Card', url: '/ecs-cards' },
+  { on: true, label: 'Book ECS Course', url: '/book' },
+  { on: true, label: 'Book ECS Revision', url: '/revision-training-courses' },
+] };
+async function announceSave(req, ip) {
+  const d = await body(req), url = String(d.url || '').trim();
+  const v = { on: !!d.on, text: String(d.text || '').trim().slice(0, 200), label: String(d.label || '').trim().slice(0, 40), url: /^\/(?!\/)[A-Za-z0-9._\/#?=&%-]*$/.test(url) ? url : '' };
+  await setSetting('announce', v);
+  await logAction('announce', v.on ? v.text : 'off', ip);
+  return json({ ok: true });
 }
 async function hiddenPublic() {
   const h = { 'cache-control': 'public, max-age=0, must-revalidate', 'vercel-cdn-cache-control': 's-maxage=10, stale-while-revalidate=30' };
@@ -591,18 +644,19 @@ async function pagesList(url) {
   return json(idx.map((p) => ({ ...p, state: deleted.includes(p.slug) ? 'deleted' : hidden.includes(p.slug) ? 'hidden' : 'visible' })));
 }
 async function pagesAction(req, url, ip) {
-  const { action, slug } = await body(req);
+  const { action, slug, slugs } = await body(req);
+  const list = Array.isArray(slugs) ? slugs : [slug]; // one page or many
   const known = (await pageIndex(url)).map((p) => p.slug);
-  if (!validSlug(slug) || !known.includes(slug) || PROTECTED_PAGES.includes(slug)) return json({ error: 'Page not found or protected.' }, 400);
+  if (!list.length || list.some((s) => !known.includes(s) || PROTECTED_PAGES.includes(s))) return json({ error: 'Page not found or protected.' }, 400);
   let hidden = await getSetting('hidden', []), deleted = await getSetting('deleted', []);
-  const del = (arr) => arr.filter((s) => s !== slug);
-  if (action === 'hide') hidden = [...new Set([...hidden, slug])];
+  const del = (arr) => arr.filter((s) => !list.includes(s));
+  if (action === 'hide') hidden = [...new Set([...hidden, ...list])];
   else if (action === 'show') hidden = del(hidden);
-  else if (action === 'delete') { deleted = [...new Set([...deleted, slug])]; hidden = del(hidden); }
+  else if (action === 'delete') { deleted = [...new Set([...deleted, ...list])]; hidden = del(hidden); }
   else if (action === 'restore') deleted = del(deleted);
   else return json({ error: 'Bad action' }, 400);
   await Promise.all([setSetting('hidden', hidden), setSetting('deleted', deleted)]);
-  await logAction('pages_' + action, slug, ip);
+  await logAction('pages_' + action, list.join(', ').slice(0, 300), ip);
   return json({ ok: true });
 }
 async function designSave(req, ip) {
