@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     headerContainer.id = "header-container";
     document.body.prepend(headerContainer);
 
-    const headerRes = await fetch("header.html");
+    const headerRes = await fetch("/header.html");
     if (!headerRes.ok) throw new Error("Header file not found");
     const headerHTML = await headerRes.text();
     headerContainer.innerHTML = headerHTML;
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     footerContainer.id = "footer-container";
     document.body.append(footerContainer);
 
-    const footerRes = await fetch("footer.html");
+    const footerRes = await fetch("/footer.html");
     if (!footerRes.ok) throw new Error("Footer file not found");
     const footerHTML = await footerRes.text();
     footerContainer.innerHTML = footerHTML;

@@ -1,3 +1,14 @@
 User-agent: *
 Disallow: /cgi-bin/
+Disallow: /admin/
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Disallow: /cgi-bin/
+Disallow: /admin/
+
 Sitemap: https://applyecscard.co.uk/sitemap.xml
