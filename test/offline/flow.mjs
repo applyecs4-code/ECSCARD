@@ -43,7 +43,7 @@ const nb = await r.json(); assert.equal(nb.status, 'draft'); assert.equal(nb.slu
 const dup = await (await call('/admin-api/blogs', { method:'POST', headers: adm, body:{ title:'My <b>Test</b> Post' }})).json(); assert.equal(dup.slug, 'my-b-test-b-post-2');
 await call('/admin-api/blogs/' + nb.id, { method:'POST', headers: adm, body:{ status:'published' }});
 html = await (await call('/admin-api/blog-post/' + nb.slug)).text();
-assert.ok(!html.includes('<script>x</script>') && !html.includes('javascript:') && html.includes('<h2>Hi</h2>') && html.includes('<li>a</li>') && html.includes('<strong>bold</strong>'));
+assert.ok(!html.includes('<script>x</script>') && !html.includes('javascript:') && html.includes('<h2 id="hi">Hi</h2>') && html.includes('<li>a</li>') && html.includes('<strong>bold</strong>'));
 assert.equal((await call('/admin-api/blogs/' + nb.id, { method:'POST', headers: adm, body:{ status:'weird' }})).status, 400);
 assert.equal((await call('/admin-api/blogs/' + nb.id, { method:'POST', headers: { cookie: ck }, body:{ status:'draft' }})).status, 400); // no CSRF header
 assert.equal((await call('/admin-api/blogs/' + nb.id, { method:'POST', body:{ status:'published' }})).status, 401);

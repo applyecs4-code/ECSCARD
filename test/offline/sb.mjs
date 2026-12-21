@@ -18,6 +18,7 @@ class Q {
   update(v) { this.op = 'update'; this.v = v; return this; }
   delete() { this.op = 'delete'; return this; }
   eq(k, v) { this.f.push((r) => r[k] === v); return this; }
+  ilike(k, v) { const s = v.replace(/%/g, '').toLowerCase(); this.f.push((r) => String(r[k] ?? '').toLowerCase().includes(s)); return this; }
   neq(k, v) { this.f.push((r) => r[k] !== v); return this; }
   gte(k, v) { this.f.push((r) => String(r[k]) >= String(v)); return this; }
   lt(k, v) { this.f.push((r) => String(r[k]) < String(v)); return this; }
