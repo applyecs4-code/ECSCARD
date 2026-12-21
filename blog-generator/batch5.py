@@ -1,0 +1,53 @@
+from batch1 import ADD, S
+
+ADD.update({
+"accident-and-near-miss-reporting-revision": [
+ S("What a useful report says",
+   "Write what happened while it is fresh. Stick to what you saw and did, and leave out guesses about who was at fault. A clear report lets someone who was not there understand the danger and act on it.",
+   ul=["Date, time and exact location.","The task being carried out.","What happened and what could have happened.","What you did straight away to make the area safe.","Witnesses, and a photograph if site rules allow."]),
+ S("A dropped spanner",
+   "A spanner falls from a platform and lands beside a plasterer. Nobody is hurt. Stop the work, check the area below and report it. The follow-up should ask why it could fall: was there no tool lanyard, no toe board or no exclusion zone?",
+   "A weak action is telling everyone to be careful. A stronger one changes the set-up, for instance by securing tools and keeping people out from below."),
+ S("Near miss, accident or dangerous occurrence?",
+   "An accident causes harm and a near miss does not. Under RIDDOR, certain specified incidents are called dangerous occurrences and must be reported even if nobody is injured. Not every near miss falls into that list. Report it on site, and let the responsible person decide whether it must also go to the HSE.")],
+"legionella-awareness-course": [
+ S("Temperatures worth knowing",
+   "Legionella multiplies most readily between about 20 and 45°C. As a general guide, cold water should be kept below 20°C, hot water stored at 60°C or higher and distributed so that outlets reach at least 50°C. Scald risk must be managed too, so do not alter settings without the authority to do so."),
+ S("Replacing an immersion heater control",
+   "An electrician is asked to replace a thermostat on a hot water cylinder. Restoring power is not the whole job. The replacement should suit the installation, and the person responsible for the water system should know about the outage and any temperature concern.",
+   "While on site, note anything that looks wrong and pass it on.",
+   ul=["Lukewarm water where hot water is expected.","A tank with a missing or damaged lid.","Rust, slime or debris in stored water.","Pipework or outlets that appear to be out of use."]),
+ S("Who manages the risk",
+   "Employers and people in control of premises have duties to assess the risk and control it, usually by appointing a competent responsible person. A worker’s part is to follow the control scheme, avoid creating stagnant sections and report problems.",
+   "On a small job, ask who that person is before you isolate a heater or pump. If nobody can say, tell whoever controls the premises and note it on your job sheet.")],
+"ecs-revision-mistakes-to-avoid": [
+ S("Do a cold test before you revise",
+   "Before opening your notes, answer a short mixed set of questions. A low score at this stage does not matter. It shows where to spend your time, so you do not give equal hours to topics you already know.",
+   "Mark each answer as sure, unsure or guessed. A correct guess still belongs on your revision list."),
+ S("Space your recall",
+   "Return to a topic after a day, then again a few days later. Each time, try to remember the key points before checking. The effort feels harder than rereading, but it shows whether you can actually retrieve the answer.",
+   "For example, revise fire extinguisher types on Monday, write them from memory on Tuesday and try again on Friday. Move anything you still miss to the front of the next session."),
+ S("Check that your material is current",
+   "Old shared notes and screenshots can teach you something that has changed. Confirm the assessment format and topics with the official scheme or your provider before you plan.",
+   ul=["Do not rely on claimed copies of live questions.","Check which assessment your card actually requires.","Treat a mock score as a guide, not a promise.","Ask about access arrangements early if you need extra support."])],
+"welfare-facilities-on-site-revision": [
+ S("The legal basis",
+   "Construction welfare duties sit within CDM 2015, with minimum requirements listed in Schedule 2. Facilities must be available so far as is reasonably practicable from the start of construction work. Clients also have a duty to make sure suitable arrangements are made.",
+   "In practice, raise a missing toilet, washing point or rest area with the contractor in control, say what is missing and ask when it will be put right."),
+ S("A small fit-out",
+   "Three operatives start work in an empty shop. The toilet has no running water and there is nowhere clean to eat. The size of the job does not remove the need for welfare.",
+   "Tell the supervisor or contractor in control. Options might include repairing existing facilities, arranging permitted use of suitable ones nearby or bringing in temporary units. A vague suggestion to use a café is not a plan unless access has been properly agreed."),
+ S("What to check on your first day",
+   "A quick look tells you a lot, and it is easier to raise a gap early.",
+   ul=["Where are the toilets, and are they lit, ventilated and clean?","Is there soap, a way to dry hands and warm running water?","Is drinking water clearly available?","Can you sit at a table with a backrest and make a hot drink?","Is there somewhere to dry and store clothing?"])],
+"110v-tools-revision": [
+ S("Why the centre tap matters",
+   "Site transformers for reduced low voltage commonly have a centre-tapped earth. There is 110V between the two live conductors, but only about 55V from either one to earth on a single-phase supply. A person touching a live part and earth is therefore exposed to a much lower voltage than on a 230V system.",
+   "Lower voltage reduces the shock risk but does not remove it. Damaged leads, the 230V supply to the transformer and wet connectors still need attention."),
+ S("Choosing the supply",
+   "You need to drill fixings outside after rain and the nearest socket is 230V in an occupied building. Do not run a domestic extension lead across the yard. Use a suitable battery drill, or a properly supplied 110V system, and check that the equipment suits wet conditions.",
+   "Place the transformer as close to the supply as practical, so that the 230V lead is short and protected. Keep connectors out of puddles."),
+ S("User checks and formal inspection",
+   "A visual check by the user catches obvious damage. Planned inspection and testing by a competent person can find faults that cannot be seen. The interval depends on the equipment, how it is used and the conditions, so follow the site system.",
+   ul=["No taped repairs to damaged sheath.","No exposed cores at the plug.","No adaptors that defeat the voltage keying.","No wet or scorched connectors."])],
+})

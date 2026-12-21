@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESC}}">
+  <meta name="keywords" content="{{KEYWORDS}}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="author" content="ApplyECSCard Editorial Team">
+  <link rel="canonical" href="{{URL}}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESC}}">
+  <meta property="og:url" content="{{URL}}">
+  <meta property="og:site_name" content="ApplyECSCard">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://applyecscard.co.uk/img/blog-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ApplyECSCard - ECS card and test guides">
+  <meta property="article:published_time" content="{{DATE}}">
+  <meta property="article:modified_time" content="{{DATE}}">
+  <meta property="article:author" content="ApplyECSCard Editorial Team">
+  <meta property="article:section" content="{{SECTION}}">
+  {{ARTICLETAGS}}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESC}}">
+  <meta name="twitter:image" content="https://applyecscard.co.uk/img/blog-og.png">
+  <meta name="twitter:image:alt" content="ApplyECSCard - ECS card and test guides">
+  <meta name="theme-color" content="#0b5cab">
+  <link rel="alternate" hreflang="en-GB" href="{{URL}}">
+  <link rel="alternate" hreflang="x-default" href="{{URL}}">
+  <link rel="alternate" type="application/rss+xml" title="ApplyECSCard blog" href="/blog/feed.xml">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog.css">
+  <link rel="stylesheet" href="/footer.css">
+  <script type="application/ld+json">{{LD}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div id="header-container"></div>
+  <script src="/header.js" defer></script>
+  <main id="main" class="blog-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">{{H1}}</span></nav>
+    <article>
+      <header>
+        <h1>{{H1}}</h1>
+        <p class="meta">By ApplyECSCard Editorial Team &middot; Last updated <time datetime="{{DATE}}">21 December 2026</time> &middot; {{MINS}} min read</p>
+      </header>
+      <aside id="quick-answer" class="quick" aria-label="Quick answer"><strong>Quick answer:</strong> {{QUICK}}</aside>
+      {{TOC}}
+      {{BODY}}
+      <section class="faq" id="faq"><h2>Frequently asked questions</h2>
+      {{FAQ}}
+      </section>
+      <section class="note"><h2>About this guide</h2>
+        <p>This guide is written by the ApplyECSCard Editorial Team, an independent application-support service. We are not the ECS scheme, the JIB or a test provider, so always confirm current requirements, validity periods and processing times with the scheme before you apply. Last reviewed on 21 December 2026.</p>
+      </section>
+      <ul class="tags" aria-label="Tags">{{TAGS}}</ul>
+      <section class="related"><h2>Keep reading</h2><ul>{{RELATED}}</ul></section>
+      <p class="cta"><a class="btn" href="/book">Book your test</a> <a class="btn alt" href="/ecscardbooking">Start your ECS card application</a></p>
+    </article>
+  </main>
+  <nav class="sticky-cta" aria-label="Quick actions"><a class="btn" href="/book">Book your test</a><a class="btn alt" href="/ecscardbooking">Apply for a card</a></nav>
+  <script src="/consent.js" defer></script>
+</body>
+</html>

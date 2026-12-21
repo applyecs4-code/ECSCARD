@@ -1,0 +1,52 @@
+from batch1 import ADD, S
+
+ADD.update({
+"site-induction-revision": [
+ S("Your first morning on a new site",
+   "You arrive to fit containment in an occupied office block. The induction should tell you more than where to park. It should explain which areas are still in use, where the asbestos information is held, how to get a permit and who controls electrical isolation.",
+   "Before you pick up a tool, make sure you can answer a few questions without guessing. If you cannot, go back to the person who ran the induction or to your supervisor.",
+   ul=["What does the fire alarm sound like, and where do I assemble?","Which areas are out of bounds?","Which tasks need a permit before I start?","Who do I tell about a near miss?","Who is the first aider on my shift?"]),
+ S("Induction, toolbox talk and task briefing",
+   "These are easy to confuse in a question. A site induction introduces the site and its rules before you start work. A toolbox talk is a short briefing on one topic. A task briefing covers the method and risks for a particular job.",
+   "One does not replace another. An operative who has been inducted still needs to read and understand the risk assessment and method statement for the work, and should speak up if the job on the ground no longer matches them."),
+ S("When the site changes",
+   "An induction reflects the site on the day you received it. Routes close, assembly points move and new trades arrive. Watch notice boards and daily briefings, and report any sign or route that no longer makes sense.",
+   "Say yesterday’s route to the distribution board is now behind hoarding. Do not squeeze past or lift a panel. Ask who controls the area, find the agreed route and check whether your permit still covers the work.")],
+"dse-revision-for-ecs-test": [
+ S("A simple workstation walk-through",
+   "Start with the chair, then work outwards. Adjust the seat so your forearms are roughly level with the desk and your lower back is supported. Put the screen directly in front of you, about an arm’s length away, with the top near eye level. Keep the mouse close so you are not reaching.",
+   "Then look at the room. Place the screen to reduce glare from windows and lights, and clear enough space in front of the keyboard to rest your hands between bursts of typing."),
+ S("Laptops and tablets in vans and site cabins",
+   "Portable devices are awkward because the screen and keyboard sit together. For longer work, use a stand or raise the laptop and add a separate keyboard and mouse. Do not work for long spells on your knee or across a van seat.",
+   ul=["Complete long reports at a proper table where one is available.","Increase text size instead of leaning towards a small screen.","Change activity before discomfort starts.","Never use a device while driving."]),
+ S("Breaks and eye tests",
+   "Short, frequent breaks are generally better than one long break taken late. A change of task, such as checking materials or speaking to a colleague, can count. If your employer classes you as a DSE user and you ask for an eye test, they must arrange and pay for it. Glasses are paid for only where special ones are needed for screen work.")],
+"ecs-multiple-choice-tips": [
+ S("Spot the safest first action",
+   "Here is an original practice question. You find a damaged extension lead that a colleague is about to use. What should you do first? A: tape the damage and carry on. B: stop its use and report it. C: use it for short jobs only. D: leave it for the next shift.",
+   "Predict the answer before reading the choices: stop the lead being used. Option B matches. A and C keep a defective item in service, while D leaves someone else exposed. The word first matters, because the immediate step is to remove the danger."),
+ S("Keep a mistake log",
+   "After each practice set, write down every wrong or guessed answer and why it happened. A short note is enough. Patterns appear quickly and tell you what to do next.",
+   ul=["Did not know the rule: revise that topic.","Misread the question: slow down and check the key word.","Torn between two answers: compare which one removes the risk.","Ran short of time: practise timed sets."]),
+ S("Using the time well on the day",
+   "Read the on-screen instructions before you start, so you know the time allowed and how to move between questions. If the system lets you flag a question, answer it, flag it and come back. Do not leave blanks without checking the rules, and use spare time to revisit flagged items rather than changing answers you were sure about.")],
+"mewp-safety-revision": [
+ S("Choosing the right platform",
+   "A scissor lift goes mainly straight up and suits work with clear space below, such as long runs of tray. A boom can reach up and over obstacles. The right choice depends on height, reach, floor loading, access through doorways and whether the machine is made for indoor or outdoor use.",
+   "Check the plate for the safe working load. It includes people, tools and materials, so a drum of cable counts."),
+ S("Fitting tray in a warehouse",
+   "The route runs above racking while forklifts move below. A safe plan separates the work area with barriers, agrees traffic arrangements, checks the floor and overhead services, and names a person on the ground who knows the emergency lowering controls.",
+   "If a forklift route cannot be closed, do not rely on people noticing the platform. Raise it with the supervisor and change the time or method.",
+   ul=["Keep both feet on the platform floor.","Do not climb on guardrails.","Move the machine only as the manufacturer and your training allow.","Keep people out from underneath."]),
+ S("Examination and daily checks",
+   "Equipment that lifts people normally needs thorough examination every six months, unless a written examination scheme says otherwise. This is in addition to your daily pre-use check. A valid report does not excuse an operator from stopping when something looks wrong.")],
+"puwer-work-equipment-revision": [
+ S("A borrowed core drill",
+   "Another trade offers you a core drill to finish a penetration. Before accepting, ask whether it suits the material and hole size, whether you are trained to use it and whether its guard, handle and cable are sound. Check for buried or hidden services before drilling, and consider how dust will be controlled.",
+   "If any answer is no or unknown, do not start. Borrowing a tool does not remove the need for it to be safe and for you to be competent."),
+ S("Who does what",
+   "Employers must provide suitable equipment, keep it maintained and give information and training. People who control work equipment also have duties. Workers should use it as instructed, carry out their checks and report faults.",
+   ul=["Pre-use check: a quick look by the user each time.","Formal inspection: planned, by a competent person, and recorded.","Maintenance: work that keeps the item in good repair."]),
+ S("PUWER or LOLER?",
+   "PUWER covers work equipment in general. LOLER adds rules for lifting operations and lifting equipment, so a hoist falls under both. A hand-held grinder is a PUWER matter but not a lifting one. In a question about guards, controls or maintenance, think of PUWER. If it mentions safe working loads or lift planning, think of LOLER.")],
+})
