@@ -6,36 +6,140 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "functions": {
-    "api/*.mjs": { "maxDuration": 60, "memory": 1024 }
+    "api/*.mjs": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
   },
   "rewrites": [
-    { "source": "/admin/receive.php", "destination": "/api/admin-api?__p=/receive" },
-    { "source": "/admin/enquiry.php", "destination": "/api/admin-api?__p=/enquiry" },
-    { "source": "/admin-api/:path*", "destination": "/api/admin-api?__p=/:path*" },
-    { "source": "/blog", "destination": "/api/admin-api?__p=/blog-index" },
-    { "source": "/blog/", "destination": "/api/admin-api?__p=/blog-index" },
-    { "source": "/blog/:slug", "destination": "/api/admin-api?__p=/blog-post/:slug" },
-    { "source": "/blog-sitemap.xml", "destination": "/api/admin-api?__p=/blog-sitemap" },
-    { "source": "/site-custom.css", "destination": "/api/admin-api?__p=/site-css" }
+    {
+      "source": "/admin/receive.php",
+      "destination": "/api/admin-api?__p=/receive"
+    },
+    {
+      "source": "/admin/enquiry.php",
+      "destination": "/api/admin-api?__p=/enquiry"
+    },
+    {
+      "source": "/admin-api/:path*",
+      "destination": "/api/admin-api?__p=/:path*"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/admin-api?__p=/blog-index"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/api/admin-api?__p=/blog-index"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/admin-api?__p=/blog-post/:slug"
+    },
+    {
+      "source": "/blog-sitemap.xml",
+      "destination": "/api/admin-api?__p=/blog-sitemap"
+    },
+    {
+      "source": "/site-custom.css",
+      "destination": "/api/admin-api?__p=/site-css"
+    }
   ],
   "headers": [
     {
       "source": "/admin/:path*",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "same-origin" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
       ]
     },
     {
       "source": "/admin",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "same-origin" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/new",
+      "destination": "/blog/book-ecs-test-online",
+      "permanent": true
+    },
+    {
+      "source": "/test-cantre",
+      "destination": "/ecs-test-centre",
+      "permanent": true
+    },
+    {
+      "source": "/test-centre",
+      "destination": "/ecs-test-centre",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-apprentice-cards",
+      "destination": "/ecs-apprentice-card",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-signal-distribution-specialist-tests",
+      "destination": "/ecs-signal-distribution-specialist-test",
+      "permanent": true
+    },
+    {
+      "source": "/ecs",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/ecs/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/index1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/courses",
+      "destination": "/revision-tests-and-cards",
+      "permanent": true
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/reminders",
+      "schedule": "0 8 * * *"
     }
   ]
 }

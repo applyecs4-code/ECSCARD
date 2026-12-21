@@ -1,0 +1,102 @@
+APPLY ECS - full site package (510 sitemap URLs)
+
+What changed in this package
+- 13 new blog posts (batch V) added -> 237 blog posts + /blog index (sitemap 497 -> 510 URLs).
+- site/blog/ now holds all blog pages; site/blog.css added.
+- site/sitemap.xml replaced with the 510-URL version (old copy had only 189 URLs).
+- site/header.html + footer.html: absolute links so they work on /blog/... pages.
+  (footer bug fixed: which-ecs-test-do-i-need.html.html -> /which-ecs-test-do-i-need)
+- site/header.js: fetches /header.html and /footer.html (absolute); cart badge code kept.
+- vercel.json: redirects added (/test-centre, /ecs, apprentice and signal-distribution typos).
+- site/favicon.ico added (blog pages reference it).
+- blog-generator/ included (cd blog-generator && python3 build.py) - rebuilds site/blog and site/sitemap.xml.
+  New posts live in blog-generator/posts_v1.py and posts_v2.py.
+
+Known gap
+- 84 ecs-test-centre-* pages are listed in the sitemap but their .html files were not in the
+  uploaded ECSCARD-main zip (e.g. ecs-test-centre-bristol). Add them to site/ from your live repo.
+
+---- Update 2 (audit fixes) ----
+- 84 missing ecs-test-centre-* pages generated (scripts/gen-centre-pages.py, from the Oxford template).
+  Every sitemap URL now has a file. Nearby towns / counties / coordinates are approximate - please review
+  before publishing (esp. tarbert, which could be Isle of Harris or Argyll). Existing pages are never overwritten.
+- 25 missing images created as simple branded PLACEHOLDERS (img/test/*.jpg, "ECS Visitor Card.jpeg",
+  portable-appliance-testing-pat-card.jpeg, Work-based Assessor Card.jpeg). Replace them with your real images
+  (same file names) from your live repo.
+- Canonicals fixed on 4 pages that pointed to other domains (ecsapply.co.uk / ecscardapply.co.uk) and contact.html (.html removed).
+- terms-and-conditions: /privacy link -> /privacy-policy.
+- Removed dead references: footer.js (index.html, index1.html) and ecs-test.css (ecs-test.html).
+
+---- Update 3 (audit fixes) ----
+- e-learning-checkout-2 form field names fixed (was always rejected by /api/checkout).
+- /api/checkout rate-limit key no longer shared with cart tracking.
+- img/ecs.jpg (missing) -> img/ecs.png in og:image / twitter:image / favicon (175 pages).
+- contact.html JSON-LD fixed; broken links (/terms, /terms-conditions, /e-learning, /ecs/) fixed.
+- 149 centre pages: FAQ accordion script moved to site/faq-toggle.js (inline script was blocked by CSP).
+- Removed duplicate/typo pages (test-cantre, test-centre, index1, courses, ecs-apprentice-cards, ...-tests); redirects added.
+- Orphan pages now linked (ecs-test-centre hub, ecs-cards).
+- Cookie banner: site/consent.js loads /track.js only after Accept; privacy policy updated.
+- Stripe: rate limit on create-checkout-session + new /api/stripe-webhook (needs STRIPE_WEBHOOK_SECRET).
+- Meta descriptions trimmed to ~160 chars; H1 fixes; robots.txt Disallow /admin/.
+- NOT changed: admin default password hash (lib/core.mjs).
+- NOTE: site/blog/*.html are static and win over Admin > Blogs for the same slug; only NEW slugs are served from the database.
+
+---- Update 4 (blog SEO) ----
+- Blog template + generator (blog-generator/template.html, index_template.html, build.py): 1200x630 share image (img/blog-og.png) with og/twitter image tags,
+  theme-color, hreflang, preconnect fonts, deferred header.js, article:section/tag/author meta.
+- JSON-LD: BlogPosting now has image, articleSection, timeRequired, isPartOf Blog, publisher logo; /blog has CollectionPage + Blog + BreadcrumbList + ItemList (237 posts).
+- Table of contents with jump links on every post (h2 ids), breadcrumb on index, RSS feed /blog/feed.xml (+ <link rel=alternate>).
+- DB-managed blog pages (lib/blog.mjs): same image/twitter tags, richer JSON-LD + breadcrumb, h2 ids, and /consent.js instead of /track.js (cookie consent).
+- Rebuild any time: cd blog-generator && python3 build.py (also re-syncs sitemap.xml).
+
+---- Update: content pass ----
+- Two Gold Card pages: FAQ and requirements checked against JIB Handbook 2026 s.4.
+- "Official-style" captions -> "Sample"; [citation:10] leftovers removed (Aberystwyth).
+- TODO: keyword-stuffed test centre pages; verify centre locations and processing times.
+- Update: 24 stuffed city pages rewritten (scripts/rewrite-city-pages.py).
+- Update: 10 more centre pages rewritten.
+- Update: unverified venue lists removed from 57 test pages (scripts/strip-venues.py).
+- Update: blog book-ecs-test-online rewritten with official links.
+- Update: blog ecs-test-day-checklist rewritten.
+- Update: blog fail-the-ecs-test rewritten.
+- Update: blog reschedule-ecs-test rewritten.
+- Update: blog ecs-test-centre rewritten.
+- Update: blog ecs-health-and-safety-test upgraded to new format.
+- Update: top call-to-action added to blog posts.
+- Update: blog ecs-health-and-safety-test upgraded.
+- Update: blog ecs-card-application upgraded.
+- Update: blog ecs-gold-card upgraded.
+
+---- Update: city pages, facts, thin sections ----
+- 118 templated city pages cut to local details + link to the shared assessment guide (scripts/slim-city-pages.py). FAQ markup removed with the FAQs. Distances are straight-line, from approximate coordinates.
+- Trainee card (24 months, not renewable) and apprentice "no exemptions" checked against ecscard.org.uk; HAVS 2.5/5 m/s2 checked against HSE. "Valid for two years" wording made precise (apply within two years).
+- NOT source-checked in this pass: other law, first aid and safety statements in the blog sections.
+- Repetitive headings renamed; 5 thin sections extended.
+- NOT changed: the older hand-designed centre pages.
+
+---- Update: plain-English pass ----
+- Contractions and simpler words in paragraphs, lists and FAQ answers (scripts/humanize.py, run by postbuild.py). Not a hand rewrite; legal pages untouched.
+
+---- Update: UK English + on-page SEO check ----
+- scripts/uk-seo.py (run by postbuild.py): UK spelling, en-GB and og:title on checkout pages.
+
+---- Update: blog fact corrections ----
+- 4 regional test-booking posts said the assessment takes about 45 minutes: now 30 minutes.
+- Electrical labourer card "about five years" claim removed (not confirmed): now says check the expiry date.
+- RIDDOR post notes the 2026 consultation. 10/15-day deadlines matched secondary sources, not fetched from HSE.
+- Checked against official sources: ECS 50Q/30min/43, apprentice, trainee card, HAVS values.
+- Not checked against official sources: LOLER, CDM, DSE, welfare, legionella, noise, overhead lines, first aid and other law statements.
+
+---- Update: blog booking links ----
+- Top box on every post: Book test + Apply for card buttons, plus matching card/test page links.
+
+---- Update: blog content check ----
+- Fixed 'the the' in 6 regional posts and a 45-minute test duration in the Yorkshire post.
+
+---- Update: hand-written sections ----
+- One new section each in book-ecs-test-online, ecs-card-types, ecs-card-renewal.
+
+---- Update: source check 2 ----
+- LOLER intervals, CDM notification, excavation inspection, legionella temperatures and noise values matched HSE / legislation.gov.uk results. Sharps first aid matched non-official sources.
+- Removed unconfirmed 60-90 minute cellular test duration and estimated mileage on city pages.
+- Still unchecked against official sources: DSE, welfare, overhead lines, electric shock first aid.

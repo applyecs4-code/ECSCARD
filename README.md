@@ -56,7 +56,7 @@ Uploads abandoned before submit can remain in the `incoming/` folder; clear them
 ## Stripe (cart.html)
 `/api/create-checkout-session` creates a Stripe Checkout session. Prices are looked up on the server from `site/courses-data.js` (the browser can not change them) and 20% VAT is added per line. After payment the customer returns to `/cart?paid=1`.
 Needs `STRIPE_SECRET_KEY` (and `SITE_URL`). Test first with an `sk_test_...` key and card 4242 4242 4242 4242.
-Paid orders are not written to the admin automatically (check them in the Stripe dashboard). A Stripe webhook can be added later if needed.
+Paid orders: add a Stripe webhook (`/api/stripe-webhook`, events `checkout.session.completed` and `checkout.session.async_payment_succeeded`) and set `STRIPE_WEBHOOK_SECRET`; paid orders then appear in Admin > Enquiries (subject "Stripe payment") and are emailed.
 
 ## E-learning checkout (`/api/checkout`)
 The two e-learning checkout pages post a plain HTML form to `/api/checkout`. The details are saved in Admin > **Enquiries** (subject "E-learning checkout") and emailed to the team. Set `ELEARNING_PAYMENT_URL` (e.g. a Stripe payment link) to send the candidate to a payment page afterwards; otherwise a thank-you page is shown.
