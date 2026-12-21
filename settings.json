@@ -1,9 +1,0 @@
-{
-  "css.validate": false,
-  "scss.validate": false,
-  "less.validate": false,
-  "tailwindCSS.emmetCompletions": true,
-  "files.associations": {
-    "*.css": "tailwindcss"
-  }
-}
