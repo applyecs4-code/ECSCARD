@@ -319,6 +319,8 @@ import batch5
 POSTS = batch1.apply(POSTS)
 import facts
 POSTS = facts.apply(POSTS)
+from posts_w import POSTS_W
+POSTS = POSTS + POSTS_W
 LINKS += [x for x in fixes.EXTRA_LINKS if x[0].lower() not in {l[0].lower() for l in LINKS}]
 POST_URL = {p["slug"]: f"/blog/{p['slug']}" for p in POSTS}
 CROSS = {  # cross-links between articles, by anchor phrase
