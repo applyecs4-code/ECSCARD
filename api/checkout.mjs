@@ -1,6 +1,6 @@
 // POST /api/checkout   (plain HTML form on e-learning-checkout.html and e-learning-checkout-2.html)
 // Saves the candidate's details as an enquiry (Admin > Enquiries), emails the team, then shows a thank-you page.
-// Optional env: ELEARNING_PAYMENT_URL = https://... (payment / Stripe payment link). If set, the candidate is sent there afterwards.
+// Optional env: ELEARNING_PAYMENT_URL = https://... (payment / Stripe payment link). Used by the other checkout form; if set, the candidate is sent there afterwards.
 import { sb, must, esc, validEmail, clientIp, rateLimited, logAction, notifyEmails, sendMail } from '../lib/core.mjs';
 
 const html = (title, msg, status = 200) => new Response(
@@ -40,7 +40,8 @@ async function handler(req) {
   await logAction('elearning_checkout', `${first} ${last} <${email}>`, ip);
   if (!saved && !sent) return html('Sorry, something went wrong', 'We could not save your details. Please email booking@applyecscard.co.uk.', 500);
 
-  const pay = process.env.ELEARNING_PAYMENT_URL || '';
+  // Revision form (e-learning-checkout-2) goes to PayPal. The link stays on the server, so a visitor cannot change it.
+  const pay = v('product') === 'revision' ? 'https://www.paypal.com/ncp/payment/JD4JTKA29S2NS' : process.env.ELEARNING_PAYMENT_URL || '';
   if (/^https:\/\//.test(pay)) return new Response(null, { status: 303, headers: { location: pay, 'cache-control': 'no-store' } });
   return html('Thank you!', 'Your details have been received. Our team will contact you shortly with the next steps for your e-learning course.');
 }
