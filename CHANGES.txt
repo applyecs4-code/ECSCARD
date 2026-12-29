@@ -1,4 +1,25 @@
-APPLY ECS - full site package (510 sitemap URLs)
+APPLY ECS - full site package (525 sitemap URLs)
+
+==== CURRENT STATUS (checked against the code, 29 Dec 2026) ====
+Done
+- 525 sitemap URLs, each with a page. 239 blog posts + /blog index.
+- vercel.json: 24 redirects. /courses now goes to /revision-training-courses.
+- Duplicate files removed from the repo root (the site is built from site/ and admin-ui/).
+- e-learning-checkout-2 (revision form) sends the customer to PayPal after the form.
+
+To do
+- Upload the new site/revision-training-courses.html so the cart uses the PayPal link (not in the repo when checked).
+- PayPal amount: confirm it matches the price shown (GBP 15 "ex. VAT" would be 18.00 with 20% VAT).
+- e-learning-checkout (awareness courses): no PayPal link yet. Without ELEARNING_PAYMENT_URL in Vercel it only shows "Thank you".
+- Share / structured-data images: files are missing for about 30 pages.
+- 15 indexable pages have no og:image.
+- 11 blog posts link to /ecs-test-booking-london and 1 to /ecs-test-centre-newcastle-upon-tyne (redirected; also update blog-generator).
+- <div> inside <head>: e-learning-checkout and network-infrastructure-installer-ecs-card.
+- Add noindex to both checkout pages.
+- Test centre pages: verify locations and local details.
+- SECURITY: lib/core.mjs still has the old default admin password hash. Change the password in Admin > Account.
+
+==== HISTORY (older notes; counts are as they were at that time) ====
 
 What changed in this package
 - 13 new blog posts (batch V) added -> 237 blog posts + /blog index (sitemap 497 -> 510 URLs).
@@ -12,7 +33,7 @@ What changed in this package
 - blog-generator/ included (cd blog-generator && python3 build.py) - rebuilds site/blog and site/sitemap.xml.
   New posts live in blog-generator/posts_v1.py and posts_v2.py.
 
-Known gap
+Known gap (RESOLVED in Update 2)
 - 84 ecs-test-centre-* pages are listed in the sitemap but their .html files were not in the
   uploaded ECSCARD-main zip (e.g. ecs-test-centre-bristol). Add them to site/ from your live repo.
 
@@ -34,6 +55,7 @@ Known gap
 - contact.html JSON-LD fixed; broken links (/terms, /terms-conditions, /e-learning, /ecs/) fixed.
 - 149 centre pages: FAQ accordion script moved to site/faq-toggle.js (inline script was blocked by CSP).
 - Removed duplicate/typo pages (test-cantre, test-centre, index1, courses, ecs-apprentice-cards, ...-tests); redirects added.
+  (The files are still in site/; the redirects take priority, so they can be deleted.)
 - Orphan pages now linked (ecs-test-centre hub, ecs-cards).
 - Cookie banner: site/consent.js loads /track.js only after Accept; privacy policy updated.
 - Stripe: rate limit on create-checkout-session + new /api/stripe-webhook (needs STRIPE_WEBHOOK_SECRET).
