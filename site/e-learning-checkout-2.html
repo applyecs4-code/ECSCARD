@@ -17,7 +17,7 @@
     <meta property="og:description" content="Complete your e-learning course purchase. Instant access to CITB revision, health & safety, and construction training courses." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://applyecscard.co.uk/e-learning-checkout" />
-    <meta property="og:image" content="https://applyecscard.co.uk/images/logo.png" />
+    <meta property="og:image" content="https://applyecscard.co.uk/img/logo.png" />
     <meta property="og:site_name" content="Apply ECS Card" />
     
     <!-- Twitter Card -->
@@ -48,8 +48,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <div id="header-container"></div>
-  <script src="header.js"></script>
 
     <style>
         :root {
@@ -378,6 +376,7 @@
     </style>
 </head>
 <body>
+    <script src="header.js"></script>
     <div class="page-wrapper">
 
         <!-- Breadcrumb -->
@@ -417,6 +416,7 @@
 
             <!-- FORM -->
            <form method="POST" action="/api/checkout" id="checkoutForm">
+                <input type="hidden" name="product" value="revision">
                 
                 <!-- Personal Details -->
                 <div class="section-title"><i class="fas fa-user"></i> Personal Details</div>
@@ -581,8 +581,9 @@
                 <!-- Submit -->
                 <div class="text-center mt-4">
                     <button type="submit" class="btn-submit" id="submitBtn">
-                        <i class="fas fa-lock"></i> Submit
+                        <i class="fas fa-lock"></i> Continue to PayPal
                     </button>
+                    <p style="margin-top:10px; font-size:13px; color:var(--gray-600);">You will be taken to PayPal to pay for your revision course.</p>
                 </div>
             </form>
         </div>
