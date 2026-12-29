@@ -132,7 +132,82 @@
     },
     {
       "source": "/courses",
-      "destination": "/revision-tests-and-cards",
+      "destination": "/revision-training-courses",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-birmingham",
+      "destination": "/ecs-test-centre-birmingham",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-bradford",
+      "destination": "/ecs-test-centre-bradford",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-coventry",
+      "destination": "/ecs-test-centre-coventry",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-ilford",
+      "destination": "/ecs-test-centre-ilford",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-leeds",
+      "destination": "/ecs-test-centre-leeds",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-leicester",
+      "destination": "/ecs-test-centre-leicester",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-london",
+      "destination": "/ecs-test-centre-london",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-luton",
+      "destination": "/ecs-test-centre-luton",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-manchester",
+      "destination": "/ecs-test-centre-manchester",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-nottingham",
+      "destination": "/ecs-test-centre-nottingham",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-reading",
+      "destination": "/ecs-test-centre-reading",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-sheffield",
+      "destination": "/ecs-test-centre-sheffield",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-slough",
+      "destination": "/ecs-test-centre-slough",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-booking-wolverhampton",
+      "destination": "/ecs-test-centre-wolverhampton",
+      "permanent": true
+    },
+    {
+      "source": "/ecs-test-centre-newcastle-upon-tyne",
+      "destination": "/ecs-test-centre-newcastle",
       "permanent": true
     }
   ],
