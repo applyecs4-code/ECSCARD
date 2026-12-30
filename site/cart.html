@@ -33,7 +33,7 @@ function draw(){
   const cart=getCart().filter(i=>M[i.id]);
   $('items').innerHTML=cart.length?cart.map(i=>{const c=M[i.id];return `<div class="it"><div class="n">${c.name}<small>${c.type} · £${c.price} + VAT</small></div>
    <input class="q" type="number" min="1" max="50" value="${i.qty}" data-id="${i.id}"><div style="width:70px;text-align:right">${gbp(c.price*i.qty)}</div><button class="rm" data-id="${i.id}" title="Remove">×</button></div>`}).join('')
-   :'<div class="empty">Your cart is empty.<br><br><a href="courses.html">Browse all ECS courses →</a></div>';
+   :'<div class="empty">Your cart is empty.<br><br><a href="/revision-training-courses">Browse all ECS courses →</a></div>';
   const sub=cart.reduce((s,i)=>s+M[i.id].price*i.qty,0);$('sub').textContent=gbp(sub);$('vat').textContent=gbp(sub*.2);$('tot').textContent=gbp(sub*1.2);
   $('sum').style.display=cart.length?'block':'none';
 }
